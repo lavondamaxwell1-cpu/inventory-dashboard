@@ -4,6 +4,7 @@ import ItemForm from "./ItemForm";
 import ItemTable from "./ItemTable";
 import ActivityHistory from "./ActivityHistory";
 import ReorderList from "./ReorderList";
+import BarcodeLabels from "./BarcodeLabels";
 const emptyForm = {
   name: "",
   sku: "",
@@ -22,7 +23,18 @@ export default function Dashboard({ userName, onLogout }) {
   const [stockAmounts, setStockAmounts] = useState({});
   const [message, setMessage] = useState("");
   const [activityRefresh, setActivityRefresh] = useState(0);
+  const [showLabels, setShowLabels] = useState(false);
+  const [labelItem, setLabelItem] = useState(null);
 
+  function printOneLabel(item) {
+    setLabelItem(item);
+    setShowLabels(true);
+    setTimeout(() => {
+      document
+        .getElementById("barcode-labels")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
+  }
   async function loadItems() {
     try {
       const data = await apiRequest("/items");
@@ -284,12 +296,29 @@ export default function Dashboard({ userName, onLogout }) {
         >
           Export CSV
         </button>
+        <button
+          onClick={() => {
+            setLabelItem(null);
+            setShowLabels((current) => !current);
+          }}
+          className="bg-amber-400 hover:bg-amber-300 text-[#123332] font-extrabold rounded-xl px-4 py-2 shadow-sm transition"
+        >
+          {showLabels && !labelItem ? "Hide labels" : "Print all labels"}
+        </button>
       </div>
 
       {message && (
         <p className="mb-3 text-sm font-semibold text-blue-800">{message}</p>
       )}
-
+      {showLabels && (
+        <BarcodeLabels
+          items={labelItem ? [labelItem] : visibleItems}
+          onClose={() => {
+            setShowLabels(false);
+            setLabelItem(null);
+          }}
+        />
+      )}
       <ItemTable
         items={visibleItems}
         stockAmounts={stockAmounts}
@@ -297,6 +326,7 @@ export default function Dashboard({ userName, onLogout }) {
         onStock={handleStock}
         onEdit={startEdit}
         onDelete={handleDelete}
+        onPrintLabel={printOneLabel}
       />
       <ActivityHistory refreshKey={activityRefresh} />
     </div>

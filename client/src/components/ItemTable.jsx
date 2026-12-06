@@ -7,6 +7,7 @@ export default function ItemTable({
   onStock,
   onEdit,
   onDelete,
+  onPrintLabel,
 }) {
   return (
     <div className="bg-white rounded-xl shadow overflow-x-auto">
@@ -76,6 +77,12 @@ export default function ItemTable({
                 </td>
                 <td className="p-3">
                   <div className="flex gap-1">
+                    <button
+                      className="bg-amber-400 hover:bg-amber-300 text-[#123332] rounded px-2 py-1 font-semibold"
+                      onClick={() => onPrintLabel(item)}
+                    >
+                      Label
+                    </button>
                     <button
                       className="bg-gray-200 hover:bg-gray-300 rounded px-2 py-1 font-semibold"
                       onClick={() => onEdit(item)}

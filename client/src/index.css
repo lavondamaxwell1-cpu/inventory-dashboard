@@ -3,3 +3,23 @@ body {
   background: #f4efe6;
   color: #0f172a;
 }
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #barcode-labels,
+  #barcode-labels * {
+    visibility: visible;
+  }
+
+  #barcode-labels {
+    position: absolute;
+    inset: 0;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
