@@ -2,6 +2,7 @@ const express = require("express");
 const Item = require("../models/Item");
 const auth = require("../middleware/auth");
 
+const Activity = require("../models/Activity");
 const router = express.Router();
 
 // Every item route below requires a valid token
@@ -85,6 +86,17 @@ router.patch("/:id/stock", async (req, res) => {
     }
 
     await item.save();
+
+    await Activity.create({
+      user: req.user,
+      item: item._id,
+      itemName: item.name,
+      sku: item.sku,
+      type,
+      amount: Number(amount),
+      quantityAfter: item.quantity,
+    });
+
     res.json(item);
   } catch (err) {
     res.status(500).json({ message: "Server error" });

@@ -9,6 +9,7 @@ app.use(express.json());
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/items", require("./routes/itemRoutes"));
+app.use("/api/activity", require("./routes/activityRoutes"));
 
 app.get("/", (req, res) => res.send("Inventory API is running"));
 
@@ -22,4 +23,4 @@ mongoose
   })
   .catch((err) => console.log("MongoDB connection error:", err.message));
 
-  // server.js — the server's front door. It turns the server on, connects it to the database, and directs traffic: anything starting /api/auth goes to the login code, anything /api/items goes to the inventory code
+// server.js — the server's front door. It turns the server on, connects it to the database, and directs traffic: anything starting /api/auth goes to the login code, anything /api/items goes to the inventory code

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { apiRequest } from "../api";
 import ItemForm from "./ItemForm";
 import ItemTable from "./ItemTable";
-
+import ActivityHistory from "./ActivityHistory";
 const emptyForm = {
   name: "",
   sku: "",
@@ -20,6 +20,7 @@ export default function Dashboard({ userName, onLogout }) {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [stockAmounts, setStockAmounts] = useState({});
   const [message, setMessage] = useState("");
+ const [activityRefresh, setActivityRefresh] = useState(0);
 
   async function loadItems() {
     try {
@@ -93,11 +94,12 @@ export default function Dashboard({ userName, onLogout }) {
     if (!amount || amount < 1) return;
     setMessage("");
     try {
-      await apiRequest(`/items/${id}/stock`, {
-        method: "PATCH",
-        body: JSON.stringify({ type, amount }),
-      });
-      loadItems();
+     await apiRequest(`/items/${id}/stock`, {
+       method: "PATCH",
+       body: JSON.stringify({ type, amount }),
+     });
+     loadItems();
+     setActivityRefresh((current) => current + 1);
     } catch (err) {
       setMessage(err.message);
     }
@@ -219,6 +221,7 @@ export default function Dashboard({ userName, onLogout }) {
         onEdit={startEdit}
         onDelete={handleDelete}
       />
+      <ActivityHistory refreshKey={activityRefresh} />
     </div>
   );
 }
