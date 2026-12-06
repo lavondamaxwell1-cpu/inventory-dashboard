@@ -25,7 +25,7 @@ export default function BarcodeLabels({ items, onClose }) {
 
   function getCopies(itemId) {
     const count = Number(copies[itemId] || 1);
-    return Math.max(1, Math.min(100, count));
+    return Math.max(1, Math.min(500, count));
   }
 
   const labels = items.flatMap((item) =>
@@ -82,8 +82,8 @@ export default function BarcodeLabels({ items, onClose }) {
                 <input
                   type="number"
                   min="1"
-                  max="100"
-                  value={copies[item._id] || 1}
+                  max="500"
+                  value={copies[item._id] ?? 1}
                   onChange={(e) =>
                     setCopies({ ...copies, [item._id]: e.target.value })
                   }
