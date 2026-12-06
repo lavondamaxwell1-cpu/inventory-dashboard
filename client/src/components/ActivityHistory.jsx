@@ -27,7 +27,22 @@ export default function ActivityHistory({ refreshKey }) {
     if (activity.type === "deleted") return "Item deleted";
     return activity.type;
   }
+async function handleDelete(activity) {
+  const confirmed = window.confirm(
+    "Delete this activity record? This will not change the item quantity.",
+  );
+  if (!confirmed) return;
 
+  try {
+    await apiRequest(`/activity/${activity._id}`, { method: "DELETE" });
+    setActivities((current) =>
+      current.filter((item) => item._id !== activity._id),
+    );
+    setError("");
+  } catch (err) {
+    setError(err.message);
+  }
+}
   return (
     <div className="bg-white rounded-xl shadow p-5 mt-4">
       <h2 className="font-bold mb-3">Recent Activity</h2>
@@ -59,14 +74,23 @@ export default function ActivityHistory({ refreshKey }) {
               </p>
             </div>
 
-            <p className="text-sm text-gray-500 whitespace-nowrap">
-              {new Date(activity.createdAt).toLocaleString([], {
-                month: "short",
-                day: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-              })}
-            </p>
+            <div className="text-right">
+              <p className="text-sm text-gray-500 whitespace-nowrap">
+                {new Date(activity.createdAt).toLocaleString([], {
+                  month: "short",
+                  day: "numeric",
+                  hour: "numeric",
+                  minute: "2-digit",
+                })}
+              </p>
+              <button
+                type="button"
+                onClick={() => handleDelete(activity)}
+                className="mt-1 text-sm font-semibold text-red-600 hover:text-red-800"
+              >
+                Delete
+              </button>
+            </div>
           </li>
         ))}
       </ul>

@@ -19,5 +19,22 @@ router.get("/", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+// Delete one activity record belonging to this user
+router.delete('/:id', async (req, res) => {
+  try {
+    const activity = await Activity.findOneAndDelete({
+      _id: req.params.id,
+      user: req.user,
+    });
+
+    if (!activity) {
+      return res.status(404).json({ message: 'Activity record not found' });
+    }
+
+    res.json({ message: 'Activity record deleted' });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
 
 module.exports = router;
