@@ -176,14 +176,22 @@ export default function Dashboard({ userName, onLogout }) {
     );
   }
   return (
-    <div className="max-w-6xl mx-auto p-4">
-      <header className="flex flex-wrap items-center justify-between gap-2 py-4">
-        <h1 className="text-2xl font-bold">Warehouse Inventory Dashboard</h1>
+    <div className="mx-auto max-w-6xl p-4 sm:p-6 lg:p-8">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#123332] px-6 py-6 text-white shadow-lg">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
+            Warehouse
+          </p>
+          <h1 className="mt-1 text-3xl font-black">Inventory Dashboard</h1>
+          <p className="mt-1 text-teal-50/75">
+            Track stock, spot low items, and keep counts accurate.
+          </p>
+        </div>
         <div className="flex items-center gap-3">
-          <span className="text-gray-600">Welcome, {userName}</span>
+          <span className="text-teal-50/85">Welcome, {userName}</span>
           <button
             onClick={onLogout}
-            className="bg-gray-200 hover:bg-gray-300 rounded px-3 py-1.5 text-sm font-semibold"
+            className="rounded-xl bg-amber-400 px-4 py-2 text-sm font-extrabold text-[#123332] transition hover:bg-amber-300"
           >
             Log out
           </button>
@@ -191,26 +199,38 @@ export default function Dashboard({ userName, onLogout }) {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-        <div className="bg-white rounded-xl shadow p-5">
-          <p className="text-gray-500 text-sm">Total Items</p>
-          <p className="text-3xl font-bold">{items.length}</p>
+        <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 p-5 border-t-4 border-teal-700">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">
+            Total Items
+          </p>
+          <p className="mt-2 text-4xl font-black text-slate-900">
+            {items.length}
+          </p>
         </div>
-        <div className="bg-white rounded-xl shadow p-5">
-          <p className="text-gray-500 text-sm">Total Units on Hand</p>
-          <p className="text-3xl font-bold">{totalUnits}</p>
+        <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 p-5 border-t-4 border-amber-500">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">
+            Total Units on Hand
+          </p>
+          <p className="mt-2 text-4xl font-black text-slate-900">
+            {totalUnits}
+          </p>
         </div>
-        <div className="bg-white rounded-xl shadow p-5">
-          <p className="text-gray-500 text-sm">Low Stock</p>
+        <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 p-5 border-t-4 border-red-500">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-500">
+            Low Stock
+          </p>
           <p
-            className={`text-3xl font-bold ${lowStock.length ? "text-red-600" : ""}`}
+            className={`mt-2 text-4xl font-black ${lowStock.length ? "text-red-600" : "text-slate-900"}`}
           >
             {lowStock.length}
           </p>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow p-5 mb-4">
-        <h2 className="font-bold mb-3">Units by Category</h2>
+      <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 p-5 mb-4">
+        <h2 className="font-extrabold text-slate-900 mb-3">
+          Units by Category
+        </h2>
         {byCategory.length === 0 && (
           <p className="text-gray-500 text-sm">Add items to see the chart.</p>
         )}
@@ -219,7 +239,7 @@ export default function Dashboard({ userName, onLogout }) {
             <span className="w-32 text-sm text-gray-700">{c.category}</span>
             <div className="flex-1 bg-gray-100 rounded h-5">
               <div
-                className="bg-blue-600 h-5 rounded"
+                className="bg-teal-700 h-5 rounded"
                 style={{ width: `${(c.units / maxUnits) * 100}%` }}
               ></div>
             </div>

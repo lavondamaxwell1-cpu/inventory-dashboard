@@ -1,6 +1,5 @@
 // components/ItemForm.jsx — the add/edit form. It doesn't own anything; the dashboard hands it the form values and what to do on save (that's props at work):
 
-
 export default function ItemForm({
   form,
   setForm,
@@ -8,11 +7,13 @@ export default function ItemForm({
   onSave,
   onCancel,
 }) {
-  const inputCls = "w-full border border-gray-300 rounded px-3 py-2 bg-white";
-
+  const inputCls =
+    "w-full border border-gray-300 rounded-xl px-3 py-2 bg-white outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10";
   return (
-    <div className="bg-white rounded-xl shadow p-5 mb-4">
-      <h2 className="font-bold mb-3">{editingId ? "Edit Item" : "Add Item"}</h2>
+    <div className="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 p-5 mb-4">
+      <h2 className="font-extrabold text-slate-900 mb-3">
+        {editingId ? "Edit Item" : "Add Item"}
+      </h2>
       <form onSubmit={onSave} className="grid grid-cols-2 md:grid-cols-3 gap-3">
         <input
           className={inputCls}
@@ -57,7 +58,7 @@ export default function ItemForm({
           onChange={(e) => setForm({ ...form, location: e.target.value })}
         />
         <div className="col-span-2 md:col-span-3 flex gap-2">
-          <button className="bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded px-4 py-2">
+          <button className="bg-teal-800 hover:bg-teal-900 text-white font-semibold rounded-xl px-4 py-2 shadow-sm transition">
             {editingId ? "Save Changes" : "Add Item"}
           </button>
           {editingId && (
@@ -74,4 +75,3 @@ export default function ItemForm({
     </div>
   );
 }
-
