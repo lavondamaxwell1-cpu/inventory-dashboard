@@ -3,6 +3,7 @@ import { apiRequest } from "../api";
 import ItemForm from "./ItemForm";
 import ItemTable from "./ItemTable";
 import ActivityHistory from "./ActivityHistory";
+import ReorderList from "./ReorderList";
 const emptyForm = {
   name: "",
   sku: "",
@@ -228,7 +229,7 @@ export default function Dashboard({ userName, onLogout }) {
           </div>
         ))}
       </div>
-
+      <ReorderList items={items} />
       <ItemForm
         form={form}
         setForm={setForm}
